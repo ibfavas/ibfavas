@@ -11,6 +11,7 @@ Cybersecurity Researcher · Bug Bounty Hunter · Certified SOC Analyst
 [![X](https://img.shields.io/badge/X-@ibfavas-black?style=for-the-badge&logo=x&logoColor=white)](https://x.com/ibfavas)
 [![Instagram](https://img.shields.io/badge/Instagram-@ibfavas-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://instagram.com/ibfavas)
 [![Email](https://img.shields.io/badge/Email-favassalam88%40gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:favassalam88@gmail.com)
+[![Telegram](https://img.shields.io/badge/Telegram-The_Breach_Brief-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/BreachBrief)
 
 </div>
 
@@ -41,6 +42,11 @@ Cybersecurity Researcher · Bug Bounty Hunter · Certified SOC Analyst
 - [**threat-intel-pipeline**](https://github.com/ibfavas/threat-intel-pipeline) — automated CTI pipeline: ingests, scores and enriches IOCs from open feeds straight into Wazuh
 - [**arch-linux-wazuh-detection-lab**](https://github.com/ibfavas/arch-linux-wazuh-detection-lab) — CIS hardening + SIEM instrumentation on Arch Linux with Wazuh & Auditd
 - [**SiteGuard**](https://github.com/ibfavas/siteguard) — website security monitor: 28 checks + uptime alerts · Flask dashboard
+
+
+### 📡 Live Operation
+
+- [**The Breach Brief**](https://t.me/BreachBrief) — Telegram channel I run: daily cyber security news, critical CVEs and a plain-English evening briefing, filtered from The Hacker News, BleepingComputer, Krebs on Security and CISA. Breaches and zero-days only, no vendor noise.
 
 ### 🩹 Remediation
 

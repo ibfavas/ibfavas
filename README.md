@@ -11,7 +11,7 @@ Cybersecurity Researcher · Bug Bounty Hunter · Certified SOC Analyst
 [![X](https://img.shields.io/badge/X-@ibfavas-black?style=for-the-badge&logo=x&logoColor=white)](https://x.com/ibfavas)
 [![Instagram](https://img.shields.io/badge/Instagram-@ibfavas-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://instagram.com/ibfavas)
 [![Email](https://img.shields.io/badge/Email-favassalam88%40gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:favassalam88@gmail.com)
-[![Telegram](https://img.shields.io/badge/Telegram-The_Breach_Brief-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/BreachBrief)
+[![Telegram](https://img.shields.io/badge/Telegram-Breach_Brief-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/BreachBrief)
 
 </div>
 
@@ -46,7 +46,7 @@ Cybersecurity Researcher · Bug Bounty Hunter · Certified SOC Analyst
 
 ### 📡 Live Operation
 
-- [**The Breach Brief**](https://t.me/BreachBrief) — Telegram channel I run: daily cyber security news, critical CVEs and a plain-English evening briefing, filtered from The Hacker News, BleepingComputer, Krebs on Security and CISA. Breaches and zero-days only, no vendor noise.
+- [**Breach Brief**](https://t.me/BreachBrief) — Telegram channel I run: daily cyber security news, critical CVEs and a plain-English evening briefing, filtered from The Hacker News, BleepingComputer, Krebs on Security and CISA. Breaches and zero-days only, no vendor noise.
 
 ### 🩹 Remediation
 

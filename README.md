@@ -1,13 +1,16 @@
 <p align="center">
-  <img src="./assets/readme/hero.gif" width="100%" alt="Mohammad Favas S: Cybersecurity Researcher, Bug Bounty Hunter, and Certified SOC Analyst based in Kerala, India">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/hero-dark.gif">
+    <img src="./assets/readme/hero-light.gif" width="100%" alt="Mohammad Favas S: Cybersecurity Researcher, Bug Bounty Hunter, and Certified SOC Analyst based in Kerala, India">
+  </picture>
 </p>
 
 <p align="center">
-  <a href="https://github.com/ibfavas"><img src="https://img.shields.io/badge/GitHub-ibfavas-111317?style=flat-square&logo=github&logoColor=white" alt="GitHub"></a>
-  <a href="https://linkedin.com/in/ibfavas"><img src="https://img.shields.io/badge/LinkedIn-ibfavas-1e40af?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
-  <a href="https://x.com/ibfavas"><img src="https://img.shields.io/badge/X-%40ibfavas-111317?style=flat-square&logo=x&logoColor=white" alt="X"></a>
-  <a href="https://instagram.com/ibfavas"><img src="https://img.shields.io/badge/Instagram-%40ibfavas-d9381e?style=flat-square&logo=instagram&logoColor=white" alt="Instagram"></a>
-  <a href="mailto:favassalam88@gmail.com"><img src="https://img.shields.io/badge/Email-favassalam88%40gmail.com-d9381e?style=flat-square&logo=gmail&logoColor=white" alt="Email"></a>
+  <a href="https://github.com/ibfavas"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/readme/nav-github-dark.svg"><img src="./assets/readme/nav-github-light.svg" height="32" alt="GitHub: ibfavas"></picture></a>
+  <a href="https://linkedin.com/in/ibfavas"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/readme/nav-linkedin-dark.svg"><img src="./assets/readme/nav-linkedin-light.svg" height="32" alt="LinkedIn: ibfavas"></picture></a>
+  <a href="https://x.com/ibfavas"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/readme/nav-x-dark.svg"><img src="./assets/readme/nav-x-light.svg" height="32" alt="X: @ibfavas"></picture></a>
+  <a href="https://instagram.com/ibfavas"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/readme/nav-instagram-dark.svg"><img src="./assets/readme/nav-instagram-light.svg" height="32" alt="Instagram: @ibfavas"></picture></a>
+  <a href="mailto:favassalam88@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/readme/nav-email-dark.svg"><img src="./assets/readme/nav-email-light.svg" height="32" alt="Email: favassalam88@gmail.com"></picture></a>
 </p>
 
 I am Mohammad Favas S, a cybersecurity researcher, bug bounty hunter, and Certified SOC Analyst based in Kerala, India (IST). My work spans offensive testing and defensive monitoring, splitting time between finding exploitable bugs in web applications and building the detection pipelines that catch threats in production. I am currently open to VAPT engagements and security roles.
@@ -20,16 +23,15 @@ I am Mohammad Favas S, a cybersecurity researcher, bug bounty hunter, and Certif
 - Custom tooling in Go, Python, and Bash whenever off-the-shelf scanners miss edge cases or produce too much noise.
 - Writing clear, structured findings with working reproduction steps so engineering and security teams can verify and patch issues quickly.
 
-<p align="center">
-  <img src="./assets/readme/workflow.gif" width="100%" alt="How Peelr v3, SiteGuard, threat-intel-pipeline, and arch-linux-wazuh-detection-lab connect">
-</p>
-
 ## Selected projects
 
-- [Peelr v3](https://github.com/ibfavas/peelr) is a JavaScript recon and triage scanner built in Go. It scans JS bundles for exposed secrets, XSS sinks, and hidden endpoints, wrapped in a dark security console UI.
-- [threat-intel-pipeline](https://github.com/ibfavas/threat-intel-pipeline) automates cyber threat intelligence by pulling indicators of compromise from open feeds, scoring and enriching them, and sending them straight into Wazuh.
-- [arch-linux-wazuh-detection-lab](https://github.com/ibfavas/arch-linux-wazuh-detection-lab) pairs CIS hardening with SIEM instrumentation on Arch Linux using Wazuh and auditd.
-- [SiteGuard](https://github.com/ibfavas/siteguard) monitors websites through a Flask dashboard, running 28 security checks alongside uptime alerts.
+<p align="center">
+  <a href="https://github.com/ibfavas/peelr"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/readme/card-peelr-dark.svg"><img src="./assets/readme/card-peelr-light.svg" width="49%" alt="Peelr v3: Go JavaScript recon and triage scanner for secrets, XSS sinks, and endpoints"></picture></a>
+  <a href="https://github.com/ibfavas/threat-intel-pipeline"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/readme/card-cti-dark.svg"><img src="./assets/readme/card-cti-light.svg" width="49%" alt="threat-intel-pipeline: automated CTI pipeline that ingests, scores, and enriches IOCs into Wazuh"></picture></a>
+  <br />
+  <a href="https://github.com/ibfavas/arch-linux-wazuh-detection-lab"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/readme/card-wazuh-dark.svg"><img src="./assets/readme/card-wazuh-light.svg" width="49%" alt="arch-linux-wazuh-detection-lab: CIS hardening and SIEM instrumentation on Arch Linux with Wazuh and auditd"></picture></a>
+  <a href="https://github.com/ibfavas/siteguard"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/readme/card-siteguard-dark.svg"><img src="./assets/readme/card-siteguard-light.svg" width="49%" alt="SiteGuard: website security monitor with 28 checks, uptime alerts, and Flask dashboard"></picture></a>
+</p>
 
 ## Availability
 
@@ -38,5 +40,8 @@ I am based in Kerala, India (IST) and open to VAPT engagements and security role
 ## Observed activity over the last 12 months
 
 <p align="center">
-  <img src="./assets/readme/activity-heatmap.gif" width="100%" alt="Mohammad Favas S 12-month GitHub contribution graph showing 216 contributions across 44 active days">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/activity-heatmap-dark.gif">
+    <img src="./assets/readme/activity-heatmap-light.gif" width="100%" alt="Mohammad Favas S 12-month GitHub contribution graph showing 216 contributions across 44 active days">
+  </picture>
 </p>

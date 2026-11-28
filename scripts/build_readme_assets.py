@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-Generate static SVG assets and motion specs under assets/readme/
-in a Swiss Security Monograph & Signal Telemetry style.
+Generate light and dark SVG assets + motion specs under assets/readme/
+for Mohammad Favas S's GitHub profile README.
 """
 from __future__ import annotations
 
@@ -15,105 +15,116 @@ ASSETS_DIR = ROOT / "assets" / "readme"
 SOURCE_DIR = ASSETS_DIR / "source"
 DATA_PATH = ROOT / "data" / "contributions.json"
 
-# Warm Architectural Paper + Carbon Ink + Vermilion / Emerald / Cobalt Signals
-PAPER = "#f7f5f0"
-PAPER_ALT = "#efece4"
-CARD = "#ffffff"
-CARBON = "#111317"
-CARBON_PANEL = "#181c23"
-BORDER = "#d6d1c4"
-BORDER_DARK = "#2a303c"
-INK = "#111317"
-INK_SOFT = "#374151"
-MUTED = "#5b616e"
-INK_LIGHT = "#f3f4f6"
-MUTED_LIGHT = "#9ca3af"
-
-VERMILION = "#d9381e"
-VERMILION_BG = "#2b1614"
-EMERALD = "#0d6e4f"
-EMERALD_BRIGHT = "#34d399"
-EMERALD_BG = "#102821"
-COBALT = "#1e40af"
-COBALT_BRIGHT = "#60a5fa"
-COBALT_BG = "#142038"
-
 SANS = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
 MONO = "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
 
-# Warm editorial paper -> deep forest emerald heatmap scale
-HEATMAP_PALETTE = ["#e6e1d5", "#a7dfc2", "#52be89", "#1d965f", "#0d6e4f", "#064430"]
+THEMES = {
+    "light": {
+        "bg": "#f7f5f0",
+        "bg_alt": "#eeebe3",
+        "card": "#ffffff",
+        "card_alt": "#f3f0e8",
+        "contrast": "#111317",
+        "contrast_card": "#181c23",
+        "contrast_border": "#2a303c",
+        "contrast_ink": "#f3f4f6",
+        "contrast_muted": "#9ca3af",
+        "border": "#d6d1c4",
+        "ink": "#111317",
+        "ink_soft": "#374151",
+        "muted": "#5b616e",
+        "vermilion": "#d9381e",
+        "vermilion_soft": "#fdeae6",
+        "emerald": "#0d6e4f",
+        "emerald_soft": "#e3f5ee",
+        "cobalt": "#1e40af",
+        "cobalt_soft": "#e5edff",
+        "bar_bg": "#e4dfd3",
+        "heatmap": ["#e6e1d5", "#a7dfc2", "#52be89", "#1d965f", "#0d6e4f", "#064430"],
+    },
+    "dark": {
+        "bg": "#11161f",
+        "bg_alt": "#161d29",
+        "card": "#18202c",
+        "card_alt": "#1d2636",
+        "contrast": "#0b0f17",
+        "contrast_card": "#131a26",
+        "contrast_border": "#263143",
+        "contrast_ink": "#f0f6fc",
+        "contrast_muted": "#8b949e",
+        "border": "#283244",
+        "ink": "#f0f6fc",
+        "ink_soft": "#c9d1d9",
+        "muted": "#8b949e",
+        "vermilion": "#f87171",
+        "vermilion_soft": "#331a1d",
+        "emerald": "#34d399",
+        "emerald_soft": "#102b22",
+        "cobalt": "#60a5fa",
+        "cobalt_soft": "#152542",
+        "bar_bg": "#212a3a",
+        "heatmap": ["#1c2330", "#0e4429", "#006d32", "#26a641", "#39d353", "#69f0a0"],
+    },
+}
 
 
 def esc(text: str) -> str:
     return html.escape(text, quote=True)
 
 
-def crosshair(cx: int, cy: int, color: str = BORDER) -> str:
-    return (
-        f'<line x1="{cx - 6}" y1="{cy}" x2="{cx + 6}" y2="{cy}" stroke="{color}" stroke-width="1.2"/>'
-        f'<line x1="{cx}" y1="{cy - 6}" x2="{cx}" y2="{cy + 6}" stroke="{color}" stroke-width="1.2"/>'
-    )
+def build_hero(theme_name: str, t: dict) -> tuple[str, dict]:
+    w, h = 1200, 440
+    top_h = 54
+    panel_x, panel_y, panel_w, panel_h = 682, 74, 476, 330
 
-
-def build_hero() -> tuple[str, dict]:
-    w, h = 1200, 460
-    top_h = 56
-    panel_x, panel_y, panel_w, panel_h = 684, 78, 474, 344
-
-    focus_rows = [
-        ("focus-row-01", "01", "Web Exploitation", "Burp Suite, Caido, ffuf, Nuclei", "OFFENSE", VERMILION, VERMILION_BG, "#fca5a5"),
-        ("focus-row-02", "02", "Auth & Logic Flaws", "Session & workflow bypasses", "OFFENSE", VERMILION, VERMILION_BG, "#fca5a5"),
-        ("focus-row-03", "03", "Threat Detection", "Wazuh SIEM, Splunk, auditd", "DEFENSE", EMERALD_BRIGHT, EMERALD_BG, "#6ee7b7"),
-        ("focus-row-04", "04", "Custom Tooling", "Go, Python, Bash utilities", "CODE", COBALT_BRIGHT, COBALT_BG, "#93c5fd"),
+    tracks = [
+        ("track-01", "01", "Web Exploitation", "Burp Suite, Caido, ffuf, Nuclei", "OFFENSE", t["vermilion"], "#331a1d", "#fca5a5"),
+        ("track-02", "02", "Auth & Logic Flaws", "Session & workflow bypasses", "OFFENSE", t["vermilion"], "#331a1d", "#fca5a5"),
+        ("track-03", "03", "Threat Detection", "Wazuh SIEM, Splunk, auditd", "DEFENSE", "#34d399", "#102b22", "#6ee7b7"),
+        ("track-04", "04", "Custom Tooling", "Go, Python, Bash utilities", "CODE", "#60a5fa", "#152542", "#93c5fd"),
     ]
 
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-labelledby="hero-title hero-desc">',
         '<title id="hero-title">Mohammad Favas S — Cybersecurity Researcher</title>',
-        '<desc id="hero-desc">Editorial profile header for Mohammad Favas S (ibfavas): Cybersecurity Researcher, Bug Bounty Hunter, and Certified SOC Analyst based in Kerala, India.</desc>',
+        '<desc id="hero-desc">Profile header for Mohammad Favas S (ibfavas): Cybersecurity Researcher, Bug Bounty Hunter, and Certified SOC Analyst based in Kerala, India.</desc>',
         '<defs>',
         f'<clipPath id="hero-clip"><rect width="{w}" height="{h}" rx="20"/></clipPath>',
         '</defs>',
         '<g clip-path="url(#hero-clip)">',
-        f'<rect width="{w}" height="{h}" rx="20" fill="{PAPER}"/>',
-        f'<rect x="0" y="0" width="{w}" height="{top_h}" fill="{PAPER_ALT}"/>',
-        f'<line x1="0" y1="{top_h}" x2="{w}" y2="{top_h}" stroke="{BORDER}" stroke-width="1.5"/>',
-        f'<line x1="654" y1="{top_h}" x2="654" y2="{h}" stroke="{BORDER}" stroke-width="1"/>',
-        crosshair(654, 240, "#bdb6a7"),
+        f'<rect width="{w}" height="{h}" rx="20" fill="{t["bg"]}"/>',
+        f'<rect x="0" y="0" width="{w}" height="{top_h}" fill="{t["bg_alt"]}"/>',
+        f'<line x1="0" y1="{top_h}" x2="{w}" y2="{top_h}" stroke="{t["border"]}" stroke-width="1.5"/>',
+        f'<line x1="650" y1="{top_h}" x2="650" y2="{h}" stroke="{t["border"]}" stroke-width="1"/>',
         '</g>',
-        f'<rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="19" fill="none" stroke="{BORDER}" stroke-width="1.5"/>',
-        # Top editorial header bar
-        f'<text x="44" y="34" font-family="{MONO}" font-size="16" font-weight="700" letter-spacing="1.2" fill="{MUTED}">IBFAVAS · SECURITY RESEARCH &amp; DEFENSE</text>',
-        f'<circle cx="710" cy="28" r="5" fill="{EMERALD}"/>',
-        f'<text x="1158" y="34" font-family="{MONO}" font-size="16" font-weight="600" fill="{EMERALD}" text-anchor="end">KERALA, INDIA (IST) · OPEN TO VAPT &amp; ROLES</text>',
-        # Left editorial typography
+        f'<rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="19" fill="none" stroke="{t["border"]}" stroke-width="1.5"/>',
+        f'<text x="44" y="33" font-family="{MONO}" font-size="16" font-weight="700" letter-spacing="1.1" fill="{t["muted"]}">IBFAVAS · SECURITY RESEARCH &amp; DEFENSE</text>',
+        f'<circle cx="716" cy="27" r="5" fill="{t["emerald"]}"/>',
+        f'<text x="1158" y="33" font-family="{MONO}" font-size="16" font-weight="600" fill="{t["emerald"]}" text-anchor="end">KERALA, INDIA (IST) · OPEN TO VAPT &amp; ROLES</text>',
         '<g id="hero-identity">',
-        f'<rect x="44" y="87" width="10" height="10" rx="2" fill="{VERMILION}"/>',
-        f'<text x="64" y="98" font-family="{MONO}" font-size="16" font-weight="700" letter-spacing="1" fill="{VERMILION}">SECURITY PROFILE // IBFAVAS</text>',
-        f'<text x="44" y="170" font-family="{SANS}" font-size="60" font-weight="800" letter-spacing="-1.5" fill="{INK}">Mohammad</text>',
-        f'<text x="44" y="234" font-family="{SANS}" font-size="60" font-weight="800" letter-spacing="-1.5" fill="{INK}">Favas S<tspan fill="{VERMILION}">.</tspan></text>',
-        f'<text x="44" y="280" font-family="{SANS}" font-size="22" font-weight="600" fill="{INK_SOFT}">Cybersecurity Researcher · Bug Bounty Hunter</text>',
-        f'<text x="44" y="312" font-family="{SANS}" font-size="20" fill="{MUTED}">Certified SOC Analyst</text>',
+        f'<rect x="44" y="84" width="10" height="10" rx="2" fill="{t["vermilion"]}"/>',
+        f'<text x="64" y="95" font-family="{MONO}" font-size="16" font-weight="700" letter-spacing="1" fill="{t["vermilion"]}">SECURITY PROFILE // IBFAVAS</text>',
+        f'<text x="44" y="162" font-family="{SANS}" font-size="58" font-weight="800" letter-spacing="-1.5" fill="{t["ink"]}">Mohammad</text>',
+        f'<text x="44" y="224" font-family="{SANS}" font-size="58" font-weight="800" letter-spacing="-1.5" fill="{t["ink"]}">Favas S<tspan fill="{t["vermilion"]}">.</tspan></text>',
+        f'<text x="44" y="268" font-family="{SANS}" font-size="22" font-weight="600" fill="{t["ink_soft"]}">Cybersecurity Researcher · Bug Bounty Hunter</text>',
+        f'<text x="44" y="298" font-family="{SANS}" font-size="20" fill="{t["muted"]}">Certified SOC Analyst</text>',
         '</g>',
-        # Bottom-left 3 discipline columns
         '<g id="hero-disciplines">',
-        f'<line x1="44" y1="342" x2="622" y2="342" stroke="{BORDER}" stroke-width="1"/>',
-        f'<text x="44" y="372" font-family="{MONO}" font-size="16" font-weight="700" fill="{VERMILION}">01 / OFFENSE</text>',
-        f'<text x="44" y="400" font-family="{SANS}" font-size="18" font-weight="600" fill="{INK}">Web &amp; Auth</text>',
-        f'<line x1="226" y1="354" x2="226" y2="416" stroke="{BORDER}" stroke-width="1"/>',
-        f'<text x="246" y="372" font-family="{MONO}" font-size="16" font-weight="700" fill="{EMERALD}">02 / DEFENSE</text>',
-        f'<text x="246" y="400" font-family="{SANS}" font-size="18" font-weight="600" fill="{INK}">SIEM &amp; Audit</text>',
-        f'<line x1="428" y1="354" x2="428" y2="416" stroke="{BORDER}" stroke-width="1"/>',
-        f'<text x="448" y="372" font-family="{MONO}" font-size="16" font-weight="700" fill="{COBALT}">03 / CODE</text>',
-        f'<text x="448" y="400" font-family="{SANS}" font-size="18" font-weight="600" fill="{INK}">Go · Py · Bash</text>',
+        f'<line x1="44" y1="326" x2="620" y2="326" stroke="{t["border"]}" stroke-width="1"/>',
+        f'<text x="44" y="356" font-family="{MONO}" font-size="16" font-weight="700" fill="{t["vermilion"]}">01 / OFFENSE</text>',
+        f'<text x="44" y="384" font-family="{SANS}" font-size="18" font-weight="600" fill="{t["ink"]}">Web &amp; Auth</text>',
+        f'<line x1="226" y1="338" x2="226" y2="400" stroke="{t["border"]}" stroke-width="1"/>',
+        f'<text x="246" y="356" font-family="{MONO}" font-size="16" font-weight="700" fill="{t["emerald"]}">02 / DEFENSE</text>',
+        f'<text x="246" y="384" font-family="{SANS}" font-size="18" font-weight="600" fill="{t["ink"]}">SIEM &amp; Audit</text>',
+        f'<line x1="428" y1="338" x2="428" y2="400" stroke="{t["border"]}" stroke-width="1"/>',
+        f'<text x="448" y="356" font-family="{MONO}" font-size="16" font-weight="700" fill="{t["cobalt"]}">03 / CODE</text>',
+        f'<text x="448" y="384" font-family="{SANS}" font-size="18" font-weight="600" fill="{t["ink"]}">Go · Py · Bash</text>',
         '</g>',
-        # Right high-contrast carbon practice ledger
         '<g id="ledger-frame">',
-        f'<rect x="{panel_x}" y="{panel_y}" width="{panel_w}" height="{panel_h}" rx="14" fill="{CARBON}"/>',
-        f'<text x="{panel_x + 24}" y="{panel_y + 34}" font-family="{MONO}" font-size="16" font-weight="700" letter-spacing="1" fill="{MUTED_LIGHT}">PRACTICE LEDGER</text>',
-        f'<text x="{panel_x + panel_w - 24}" y="{panel_y + 34}" font-family="{MONO}" font-size="16" fill="{EMERALD_BRIGHT}" text-anchor="end">4 ACTIVE TRACKS</text>',
-        f'<line x1="{panel_x + 24}" y1="{panel_y + 48}" x2="{panel_x + panel_w - 24}" y2="{panel_y + 48}" stroke="{BORDER_DARK}" stroke-width="1"/>',
+        f'<rect x="{panel_x}" y="{panel_y}" width="{panel_w}" height="{panel_h}" rx="14" fill="{t["contrast"]}" stroke="{t["contrast_border"]}" stroke-width="1"/>',
+        f'<text x="{panel_x + 22}" y="{panel_y + 32}" font-family="{MONO}" font-size="16" font-weight="700" letter-spacing="1" fill="{t["contrast_muted"]}">ACTIVE FOCUS</text>',
+        f'<text x="{panel_x + panel_w - 22}" y="{panel_y + 32}" font-family="{MONO}" font-size="16" fill="#34d399" text-anchor="end">OFFENSE + DEFENSE</text>',
+        f'<line x1="{panel_x + 22}" y1="{panel_y + 44}" x2="{panel_x + panel_w - 22}" y2="{panel_y + 44}" stroke="{t["contrast_border"]}" stroke-width="1"/>',
         '</g>',
     ]
 
@@ -125,23 +136,23 @@ def build_hero() -> tuple[str, dict]:
         }
     ]
 
-    row_y = panel_y + 62
-    row_h = 62
+    row_y = panel_y + 56
+    row_h = 60
     row_gap = 8
-    for idx, (row_id, num, title, detail, tag, accent, tag_bg, tag_fg) in enumerate(focus_rows):
+    for idx, (row_id, num, title, detail, tag, accent, tag_bg, tag_fg) in enumerate(tracks):
         y = row_y + idx * (row_h + row_gap)
         parts.extend([
             f'<g id="{row_id}">',
-            f'<rect x="{panel_x + 20}" y="{y}" width="{panel_w - 40}" height="{row_h}" rx="9" fill="{CARBON_PANEL}" stroke="{BORDER_DARK}" stroke-width="1"/>',
-            f'<rect x="{panel_x + 20}" y="{y + 12}" width="4" height="{row_h - 24}" rx="2" fill="{accent}"/>',
-            f'<text x="{panel_x + 36}" y="{y + 27}" font-family="{MONO}" font-size="16" font-weight="700" fill="{MUTED_LIGHT}">{num}</text>',
-            f'<text x="{panel_x + 68}" y="{y + 27}" font-family="{SANS}" font-size="20" font-weight="700" fill="{INK_LIGHT}">{esc(title)}</text>',
-            f'<text x="{panel_x + 68}" y="{y + 50}" font-family="{SANS}" font-size="18" fill="{MUTED_LIGHT}">{esc(detail)}</text>',
-            f'<rect x="{panel_x + panel_w - 118}" y="{y + 16}" width="84" height="28" rx="6" fill="{tag_bg}"/>',
-            f'<text x="{panel_x + panel_w - 76}" y="{y + 35}" font-family="{MONO}" font-size="14" font-weight="700" fill="{tag_fg}" text-anchor="middle">{tag}</text>',
+            f'<rect x="{panel_x + 18}" y="{y}" width="{panel_w - 36}" height="{row_h}" rx="9" fill="{t["contrast_card"]}" stroke="{t["contrast_border"]}" stroke-width="1"/>',
+            f'<rect x="{panel_x + 18}" y="{y + 12}" width="4" height="{row_h - 24}" rx="2" fill="{accent}"/>',
+            f'<text x="{panel_x + 34}" y="{y + 26}" font-family="{MONO}" font-size="16" font-weight="700" fill="{t["contrast_muted"]}">{num}</text>',
+            f'<text x="{panel_x + 66}" y="{y + 26}" font-family="{SANS}" font-size="20" font-weight="700" fill="{t["contrast_ink"]}">{esc(title)}</text>',
+            f'<text x="{panel_x + 66}" y="{y + 48}" font-family="{SANS}" font-size="18" fill="{t["contrast_muted"]}">{esc(detail)}</text>',
+            f'<rect x="{panel_x + panel_w - 114}" y="{y + 16}" width="82" height="28" rx="6" fill="{tag_bg}"/>',
+            f'<text x="{panel_x + panel_w - 73}" y="{y + 35}" font-family="{MONO}" font-size="14" font-weight="700" fill="{tag_fg}" text-anchor="middle">{tag}</text>',
             '</g>',
         ])
-        t0 = 0.25 + idx * 0.30
+        t0 = 0.25 + idx * 0.28
         layers.append({
             "id": row_id,
             "enter": {"start": round(t0, 2), "end": round(t0 + 0.45, 2), "from": [18, 0]},
@@ -149,7 +160,7 @@ def build_hero() -> tuple[str, dict]:
         })
 
     parts.append("</svg>")
-    motion_spec = {
+    spec = {
         "width": 1200,
         "fps": 24,
         "duration": 5.0,
@@ -160,147 +171,170 @@ def build_hero() -> tuple[str, dict]:
         "reveals": [],
         "layers": layers,
     }
-    return "\n".join(parts) + "\n", motion_spec
+    return "\n".join(parts) + "\n", spec
 
 
-def build_workflow() -> tuple[str, dict]:
-    w, h = 1200, 310
+def build_nav_pills(t: dict) -> dict[str, str]:
+    pills = [
+        ("github", "GitHub · ibfavas", 204, t["ink"], t["card"], t["border"]),
+        ("linkedin", "LinkedIn · ibfavas", 218, t["cobalt"], t["card"], t["border"]),
+        ("x", "X · @ibfavas", 174, t["ink"], t["card"], t["border"]),
+        ("instagram", "Instagram · @ibfavas", 232, t["vermilion"], t["card"], t["border"]),
+        ("email", "favassalam88@gmail.com", 282, t["emerald"], t["card"], t["border"]),
+    ]
+    out: dict[str, str] = {}
+    for slug, label, w, dot_col, fill_col, stroke_col in pills:
+        h = 46
+        svg = (
+            f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-labelledby="nav-{slug}">\n'
+            f'<title id="nav-{slug}">{esc(label)}</title>\n'
+            f'<rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="10" fill="{fill_col}" stroke="{stroke_col}" stroke-width="1.5"/>\n'
+            f'<circle cx="20" cy="{h / 2}" r="4.5" fill="{dot_col}"/>\n'
+            f'<text x="34" y="29" font-family="{MONO}" font-size="16" font-weight="700" fill="{t["ink"]}">{esc(label)}</text>\n'
+            '</svg>\n'
+        )
+        out[slug] = svg
+    return out
+
+
+def project_motif(slug: str, t: dict) -> str:
+    """Mini bespoke vector diagram on the right side of each clickable project card."""
+    x0, y0 = 428, 30
+    if slug == "peelr":
+        # JS bundle -> 3 findings branches (secrets, XSS, endpoints)
+        return (
+            f'<g id="motif-peelr">'
+            f'<rect x="{x0}" y="{y0}" width="122" height="160" rx="10" fill="{t["card_alt"]}" stroke="{t["border"]}" stroke-width="1"/>'
+            f'<rect x="{x0 + 14}" y="{y0 + 18}" width="94" height="24" rx="5" fill="{t["vermilion_soft"]}"/>'
+            f'<text x="{x0 + 61}" y="{y0 + 35}" font-family="{MONO}" font-size="13" font-weight="700" fill="{t["vermilion"]}" text-anchor="middle">app.min.js</text>'
+            f'<line x1="{x0 + 61}" y1="{y0 + 42}" x2="{x0 + 61}" y2="{y0 + 132}" stroke="{t["border"]}" stroke-width="1.5"/>'
+            f'<line x1="{x0 + 61}" y1="{y0 + 66}" x2="{x0 + 26}" y2="{y0 + 66}" stroke="{t["vermilion"]}" stroke-width="1.5"/>'
+            f'<rect x="{x0 + 14}" y="{y0 + 54}" width="94" height="24" rx="5" fill="{t["card"]}" stroke="{t["border"]}" stroke-width="1"/>'
+            f'<text x="{x0 + 61}" y="{y0 + 71}" font-family="{MONO}" font-size="13" fill="{t["ink"]}" text-anchor="middle">secrets</text>'
+            f'<rect x="{x0 + 14}" y="{y0 + 88}" width="94" height="24" rx="5" fill="{t["card"]}" stroke="{t["border"]}" stroke-width="1"/>'
+            f'<text x="{x0 + 61}" y="{y0 + 105}" font-family="{MONO}" font-size="13" fill="{t["ink"]}" text-anchor="middle">XSS sinks</text>'
+            f'<rect x="{x0 + 14}" y="{y0 + 122}" width="94" height="24" rx="5" fill="{t["card"]}" stroke="{t["border"]}" stroke-width="1"/>'
+            f'<text x="{x0 + 61}" y="{y0 + 139}" font-family="{MONO}" font-size="13" fill="{t["ink"]}" text-anchor="middle">endpoints</text>'
+            '</g>'
+        )
+    if slug == "cti":
+        # Open feeds -> score & enrich -> Wazuh
+        return (
+            f'<g id="motif-cti">'
+            f'<rect x="{x0}" y="{y0}" width="122" height="160" rx="10" fill="{t["card_alt"]}" stroke="{t["border"]}" stroke-width="1"/>'
+            f'<rect x="{x0 + 14}" y="{y0 + 16}" width="94" height="24" rx="5" fill="{t["card"]}" stroke="{t["border"]}" stroke-width="1"/>'
+            f'<text x="{x0 + 61}" y="{y0 + 33}" font-family="{MONO}" font-size="13" fill="{t["muted"]}" text-anchor="middle">open feeds</text>'
+            f'<line x1="{x0 + 61}" y1="{y0 + 40}" x2="{x0 + 61}" y2="{y0 + 58}" stroke="{t["emerald"]}" stroke-width="1.8"/>'
+            f'<rect x="{x0 + 14}" y="{y0 + 60}" width="94" height="32" rx="6" fill="{t["card"]}" stroke="{t["emerald"]}" stroke-width="1.2"/>'
+            f'<text x="{x0 + 61}" y="{y0 + 81}" font-family="{MONO}" font-size="13" font-weight="700" fill="{t["ink"]}" text-anchor="middle">score IOCs</text>'
+            f'<line x1="{x0 + 61}" y1="{y0 + 92}" x2="{x0 + 61}" y2="{y0 + 112}" stroke="{t["emerald"]}" stroke-width="1.8"/>'
+            f'<rect x="{x0 + 14}" y="{y0 + 114}" width="94" height="30" rx="6" fill="{t["emerald_soft"]}"/>'
+            f'<text x="{x0 + 61}" y="{y0 + 134}" font-family="{MONO}" font-size="14" font-weight="700" fill="{t["emerald"]}" text-anchor="middle">Wazuh</text>'
+            '</g>'
+        )
+    if slug == "wazuh":
+        # Arch Linux + CIS + Auditd stacked defense layers
+        return (
+            f'<g id="motif-wazuh">'
+            f'<rect x="{x0}" y="{y0}" width="122" height="160" rx="10" fill="{t["card_alt"]}" stroke="{t["border"]}" stroke-width="1"/>'
+            f'<rect x="{x0 + 14}" y="{y0 + 18}" width="94" height="34" rx="6" fill="{t["emerald_soft"]}"/>'
+            f'<text x="{x0 + 61}" y="{y0 + 40}" font-family="{MONO}" font-size="14" font-weight="700" fill="{t["emerald"]}" text-anchor="middle">Wazuh SIEM</text>'
+            f'<rect x="{x0 + 14}" y="{y0 + 64}" width="94" height="34" rx="6" fill="{t["card"]}" stroke="{t["border"]}" stroke-width="1"/>'
+            f'<text x="{x0 + 61}" y="{y0 + 86}" font-family="{MONO}" font-size="14" font-weight="700" fill="{t["ink"]}" text-anchor="middle">auditd</text>'
+            f'<rect x="{x0 + 14}" y="{y0 + 110}" width="94" height="34" rx="6" fill="{t["card"]}" stroke="{t["border"]}" stroke-width="1"/>'
+            f'<text x="{x0 + 61}" y="{y0 + 132}" font-family="{MONO}" font-size="14" font-weight="700" fill="{t["ink"]}" text-anchor="middle">Arch CIS</text>'
+            '</g>'
+        )
+    # siteguard: 28 checks + uptime pulse
+    dots = []
+    for r in range(4):
+        for c in range(7):
+            dx = x0 + 17 + c * 13
+            dy = y0 + 22 + r * 14
+            col = t["cobalt"] if (r * 7 + c) % 9 != 0 else t["emerald"]
+            dots.append(f'<rect x="{dx}" y="{dy}" width="9" height="9" rx="2" fill="{col}"/>')
+    return (
+        f'<g id="motif-siteguard">'
+        f'<rect x="{x0}" y="{y0}" width="122" height="160" rx="10" fill="{t["card_alt"]}" stroke="{t["border"]}" stroke-width="1"/>'
+        + "".join(dots)
+        + f'<text x="{x0 + 61}" y="{y0 + 96}" font-family="{MONO}" font-size="13" font-weight="700" fill="{t["ink"]}" text-anchor="middle">28 CHECKS</text>'
+        f'<path d="M {x0 + 16} {y0 + 128} L {x0 + 36} {y0 + 128} L {x0 + 46} {y0 + 114} L {x0 + 58} {y0 + 142} L {x0 + 68} {y0 + 128} L {x0 + 106} {y0 + 128}" fill="none" stroke="{t["emerald"]}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'
+        '</g>'
+    )
+
+
+def build_project_cards(t: dict) -> dict[str, str]:
+    w, h = 580, 220
     cards = [
         {
-            "id": "card-peelr",
-            "x": 40,
-            "num": "01",
-            "name": "Peelr v3",
-            "lang": "Go · Security UI",
-            "desc1": "JS recon and triage",
-            "desc2": "Secrets, XSS, endpoints",
-            "accent": VERMILION,
+            "slug": "peelr",
+            "category": "OFFENSIVE RECON",
+            "title": "Peelr v3",
+            "line1": "Go JavaScript recon & triage scanner",
+            "line2": "for secrets, XSS sinks, and endpoints",
+            "meta": "Go · Dark Security Console",
+            "accent": t["vermilion"],
+            "badge_bg": t["vermilion_soft"],
         },
         {
-            "id": "card-siteguard",
-            "x": 330,
-            "num": "02",
-            "name": "SiteGuard",
-            "lang": "Python · Flask",
-            "desc1": "Website monitor with",
-            "desc2": "28 checks & alerts",
-            "accent": COBALT,
+            "slug": "cti",
+            "category": "THREAT INTEL",
+            "title": "threat-intel-pipeline",
+            "line1": "Automated CTI engine that ingests,",
+            "line2": "scores, and enriches open IOCs",
+            "meta": "Python · Wazuh Integration",
+            "accent": t["emerald"],
+            "badge_bg": t["emerald_soft"],
         },
         {
-            "id": "card-cti",
-            "x": 620,
-            "num": "03",
-            "name": "CTI Pipeline",
-            "lang": "Python · Wazuh",
-            "desc1": "Ingests, scores, and",
-            "desc2": "enriches open IOCs",
-            "accent": EMERALD,
+            "slug": "wazuh",
+            "category": "DETECTION LAB",
+            "title": "arch-linux-wazuh-lab",
+            "line1": "CIS hardening paired with SIEM",
+            "line2": "instrumentation on Arch Linux",
+            "meta": "Wazuh · auditd · CIS",
+            "accent": t["emerald"],
+            "badge_bg": t["emerald_soft"],
         },
         {
-            "id": "card-wazuh",
-            "x": 910,
-            "num": "04",
-            "name": "Wazuh Lab",
-            "lang": "Arch · auditd",
-            "desc1": "CIS hardening paired",
-            "desc2": "with SIEM rules",
-            "accent": EMERALD,
+            "slug": "siteguard",
+            "category": "WEB MONITORING",
+            "title": "SiteGuard",
+            "line1": "Website security monitor with",
+            "line2": "28 checks and uptime alerts",
+            "meta": "Python · Flask Dashboard",
+            "accent": t["cobalt"],
+            "badge_bg": t["cobalt_soft"],
         },
     ]
 
-    card_w, card_h, card_y = 250, 164, 68
-
-    parts = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-labelledby="wf-title wf-desc">',
-        '<title id="wf-title">Project Architecture and Security Loop</title>',
-        '<desc id="wf-desc">How Peelr v3, SiteGuard, threat-intel-pipeline, and arch-linux-wazuh-detection-lab connect offensive research and defensive monitoring.</desc>',
-        '<defs>',
-        f'<clipPath id="wf-clip"><rect width="{w}" height="{h}" rx="18"/></clipPath>',
-    ]
+    out: dict[str, str] = {}
     for c in cards:
-        parts.append(f'<clipPath id="{c["id"]}-clip"><rect x="{c["x"]}" y="{card_y}" width="{card_w}" height="{card_h}" rx="12"/></clipPath>')
-
-    parts.extend([
-        '</defs>',
-        '<g clip-path="url(#wf-clip)">',
-        f'<rect width="{w}" height="{h}" rx="18" fill="{PAPER}"/>',
-        '</g>',
-        f'<rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="17" fill="none" stroke="{BORDER}" stroke-width="1.5"/>',
-        f'<text x="40" y="38" font-family="{MONO}" font-size="16" font-weight="700" letter-spacing="1" fill="{MUTED}">HOW THE WORK CONNECTS</text>',
-        f'<text x="1160" y="38" font-family="{SANS}" font-size="18" font-weight="600" fill="{INK_SOFT}" text-anchor="end">Offense, custom tooling, SIEM detection, and reporting</text>',
-        f'<line x1="40" y1="52" x2="1160" y2="52" stroke="{BORDER}" stroke-width="1"/>',
-    ])
-
-    layers = []
-    reveals = []
-
-    for idx, c in enumerate(cards):
-        x = c["x"]
-        parts.extend([
-            f'<g id="{c["id"]}">',
-            f'<g clip-path="url(#{c["id"]}-clip)">',
-            f'<rect x="{x}" y="{card_y}" width="{card_w}" height="{card_h}" rx="12" fill="{CARD}"/>',
-            f'<rect x="{x}" y="{card_y}" width="{card_w}" height="6" fill="{c["accent"]}"/>',
+        slug = c["slug"]
+        badge_w = round(len(c["category"]) * 9.2 + 24)
+        svg = "\n".join([
+            f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-labelledby="card-{slug}-t card-{slug}-d">',
+            f'<title id="card-{slug}-t">{esc(c["title"])}</title>',
+            f'<desc id="card-{slug}-d">{esc(c["line1"] + " " + c["line2"])}</desc>',
+            '<defs>',
+            f'<clipPath id="clip-{slug}"><rect width="{w}" height="{h}" rx="16"/></clipPath>',
+            '</defs>',
+            f'<g clip-path="url(#clip-{slug})">',
+            f'<rect width="{w}" height="{h}" rx="16" fill="{t["card"]}"/>',
+            f'<rect x="0" y="0" width="7" height="{h}" fill="{c["accent"]}"/>',
             '</g>',
-            f'<rect x="{x}" y="{card_y}" width="{card_w}" height="{card_h}" rx="12" fill="none" stroke="{BORDER}" stroke-width="1.2"/>',
-            f'<text x="{x + 18}" y="{card_y + 34}" font-family="{MONO}" font-size="16" font-weight="700" fill="{c["accent"]}">{c["num"]}</text>',
-            f'<text x="{x + card_w - 18}" y="{card_y + 34}" font-family="{MONO}" font-size="15" fill="{MUTED}" text-anchor="end">{esc(c["lang"])}</text>',
-            f'<text x="{x + 18}" y="{card_y + 68}" font-family="{SANS}" font-size="22" font-weight="800" fill="{INK}">{esc(c["name"])}</text>',
-            f'<text x="{x + 18}" y="{card_y + 104}" font-family="{SANS}" font-size="18" fill="{INK_SOFT}">{esc(c["desc1"])}</text>',
-            f'<text x="{x + 18}" y="{card_y + 130}" font-family="{SANS}" font-size="18" fill="{INK_SOFT}">{esc(c["desc2"])}</text>',
-            '</g>',
-        ])
-        t0 = 0.15 + idx * 0.28
-        layers.append({
-            "id": c["id"],
-            "enter": {"start": round(t0, 2), "end": round(t0 + 0.45, 2), "from": [0, 12]},
-            "exit": {"start": 4.45, "end": 4.90, "to": [0, 0]},
-        })
-
-    # Bottom signal spine with crisp vector arrows connecting the full security loop
-    def spine_arrow(x1: int, x2: int, y: int) -> str:
-        return (
-            f'<line x1="{x1}" y1="{y}" x2="{x2 - 6}" y2="{y}" stroke="{MUTED}" stroke-width="1.8" stroke-linecap="round"/>'
-            f'<polygon points="{x2 - 8},{y - 4} {x2},{y} {x2 - 8},{y + 4}" fill="{MUTED}"/>'
-        )
-
-    parts.extend([
-        f'<rect x="40" y="250" width="1120" height="40" rx="10" fill="{PAPER_ALT}" stroke="{BORDER}" stroke-width="1"/>',
-        '<g id="signal-spine">',
-        f'<circle cx="64" cy="270" r="5" fill="{VERMILION}"/>',
-        f'<text x="80" y="276" font-family="{MONO}" font-size="16" font-weight="700" fill="{INK}">FIND VULNS</text>',
-        spine_arrow(204, 240, 270),
-        f'<circle cx="264" cy="270" r="5" fill="{COBALT}"/>',
-        f'<text x="280" y="276" font-family="{MONO}" font-size="16" font-weight="700" fill="{INK}">SHIP SCANNERS</text>',
-        spine_arrow(438, 474, 270),
-        f'<circle cx="498" cy="270" r="5" fill="{EMERALD}"/>',
-        f'<text x="514" y="276" font-family="{MONO}" font-size="16" font-weight="700" fill="{INK}">INSTRUMENT SIEM</text>',
-        spine_arrow(700, 742, 270),
-        f'<rect x="762" y="256" width="386" height="28" rx="6" fill="{CARBON}"/>',
-        f'<text x="955" y="275" font-family="{MONO}" font-size="16" font-weight="700" fill="{INK_LIGHT}" text-anchor="middle">REPORT &amp; REMEDIATE CLEARLY</text>',
-        '</g>',
-    ])
-    reveals.append({
-        "id": "signal-spine",
-        "axis": "x",
-        "start": 1.25,
-        "end": 2.05,
-        "exit": {"start": 4.45, "end": 4.90},
-    })
-
-    parts.append("</svg>")
-    motion_spec = {
-        "width": 1200,
-        "fps": 24,
-        "duration": 5.0,
-        "colors": 256,
-        "dither": "none",
-        "clip_to_base_alpha": True,
-        "max_size_mb": 2.0,
-        "reveals": reveals,
-        "layers": layers,
-    }
-    return "\n".join(parts) + "\n", motion_spec
+            f'<rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="15" fill="none" stroke="{t["border"]}" stroke-width="1.5"/>',
+            f'<rect x="28" y="26" width="{badge_w}" height="26" rx="6" fill="{c["badge_bg"]}"/>',
+            f'<text x="{28 + badge_w / 2}" y="44" font-family="{MONO}" font-size="14" font-weight="700" fill="{c["accent"]}" text-anchor="middle">{esc(c["category"])}</text>',
+            f'<text x="28" y="88" font-family="{SANS}" font-size="28" font-weight="800" fill="{t["ink"]}">{esc(c["title"])}</text>',
+            f'<text x="28" y="122" font-family="{SANS}" font-size="18" fill="{t["ink_soft"]}">{esc(c["line1"])}</text>',
+            f'<text x="28" y="148" font-family="{SANS}" font-size="18" fill="{t["ink_soft"]}">{esc(c["line2"])}</text>',
+            f'<text x="28" y="190" font-family="{MONO}" font-size="16" font-weight="600" fill="{t["muted"]}">{esc(c["meta"])}</text>',
+            project_motif(slug, t),
+            '</svg>',
+        ]) + "\n"
+        out[slug] = svg
+    return out
 
 
 def level_for(count: int) -> int:
@@ -338,8 +372,8 @@ def build_grid(days: list[dict]) -> list[list]:
     return grid
 
 
-def build_heatmap(data: dict) -> tuple[str, dict]:
-    w, h = 1200, 360
+def build_heatmap(data: dict, t: dict) -> tuple[str, dict]:
+    w, h = 1200, 410
     days = data["days"]
     grid = build_grid(days)
     n_cols = len(grid)
@@ -366,31 +400,32 @@ def build_heatmap(data: dict) -> tuple[str, dict]:
             break
 
     rng = data["range"]
+    palette = t["heatmap"]
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-labelledby="hm-title hm-desc">',
         '<title id="hm-title">Mohammad Favas S — 12-Month GitHub Activity</title>',
-        f'<desc id="hm-desc">Contribution graph from {rng["start"]} to {rng["end"]}: {data["total_contributions"]} contributions across {data["active_days"]} active days.</desc>',
+        f'<desc id="hm-desc">Contribution graph and monthly cadence from {rng["start"]} to {rng["end"]}: {data["total_contributions"]} contributions across {data["active_days"]} active days.</desc>',
         '<defs>',
         f'<clipPath id="hm-clip"><rect width="{w}" height="{h}" rx="18"/></clipPath>',
         '</defs>',
         '<g clip-path="url(#hm-clip)">',
-        f'<rect width="{w}" height="{h}" rx="18" fill="{PAPER}"/>',
-        f'<rect x="0" y="0" width="{w}" height="{top_h}" fill="{PAPER_ALT}"/>',
-        f'<line x1="0" y1="{top_h}" x2="{w}" y2="{top_h}" stroke="{BORDER}" stroke-width="1.5"/>',
+        f'<rect width="{w}" height="{h}" rx="18" fill="{t["bg"]}"/>',
+        f'<rect x="0" y="0" width="{w}" height="{top_h}" fill="{t["bg_alt"]}"/>',
+        f'<line x1="0" y1="{top_h}" x2="{w}" y2="{top_h}" stroke="{t["border"]}" stroke-width="1.5"/>',
         '</g>',
-        f'<rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="17" fill="none" stroke="{BORDER}" stroke-width="1.5"/>',
-        f'<circle cx="32" cy="{top_h / 2}" r="5" fill="{EMERALD}"/>',
-        f'<text x="48" y="29" font-family="{MONO}" font-size="16" font-weight="700" letter-spacing="1" fill="{MUTED}">CONTRIBUTION TELEMETRY · 12 MONTHS</text>',
-        f'<text x="{w - 36}" y="29" font-family="{MONO}" font-size="16" fill="{MUTED}" text-anchor="end">{rng["start"]} to {rng["end"]}</text>',
+        f'<rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="17" fill="none" stroke="{t["border"]}" stroke-width="1.5"/>',
+        f'<circle cx="32" cy="{top_h / 2}" r="5" fill="{t["emerald"]}"/>',
+        f'<text x="48" y="29" font-family="{MONO}" font-size="16" font-weight="700" letter-spacing="1" fill="{t["muted"]}">CONTRIBUTION TELEMETRY · 12 MONTHS</text>',
+        f'<text x="{w - 36}" y="29" font-family="{MONO}" font-size="16" fill="{t["muted"]}" text-anchor="end">{rng["start"]} to {rng["end"]}</text>',
     ]
 
     for ci, label in month_labels:
         mx = grid_left + ci * step
-        parts.append(f'<text x="{mx}" y="{grid_top - 12}" font-family="{MONO}" font-size="18" fill="{MUTED}">{label}</text>')
+        parts.append(f'<text x="{mx}" y="{grid_top - 12}" font-family="{MONO}" font-size="18" fill="{t["muted"]}">{label}</text>')
 
     for wi, wname in [(1, "Mon"), (3, "Wed"), (5, "Fri")]:
         wy = grid_top + wi * step + cell * 0.8
-        parts.append(f'<text x="{grid_left - 14}" y="{wy:.1f}" font-family="{MONO}" font-size="18" fill="{MUTED}" text-anchor="end">{wname}</text>')
+        parts.append(f'<text x="{grid_left - 14}" y="{wy:.1f}" font-family="{MONO}" font-size="18" fill="{t["muted"]}" text-anchor="end">{wname}</text>')
 
     band_size = max(1, (n_cols + 10) // 11)
     layers = []
@@ -406,30 +441,51 @@ def build_heatmap(data: dict) -> tuple[str, dict]:
                 gy = grid_top + ri * step
                 plural = "s" if count != 1 else ""
                 parts.append(
-                    f'<rect x="{gx}" y="{gy}" width="{cell}" height="{cell}" rx="3" fill="{HEATMAP_PALETTE[lvl]}">'
+                    f'<rect x="{gx}" y="{gy}" width="{cell}" height="{cell}" rx="3" fill="{palette[lvl]}">'
                     f'<title>{date_s}: {count} contribution{plural}</title></rect>'
                 )
         parts.append('</g>')
-        t0 = 0.15 + band_idx * 0.13
+        t0 = 0.15 + band_idx * 0.12
         layers.append({
             "id": band_id,
             "enter": {"start": round(t0, 2), "end": round(t0 + 0.35, 2), "from": [0, -8]},
             "exit": {"start": 4.65, "end": 5.05, "to": [0, 0]},
         })
 
-    # Legend
-    leg_y = grid_top + 7 * step + 10
+    # Monthly sparkline cadence strip from real monthly totals (excluding partial leading/trailing or showing last 12 months)
+    monthly = data["monthly"][-12:]
+    max_m = max((m["total"] for m in monthly), default=1) or 1
+    bar_y_base = grid_top + 7 * step + 54
+    bar_max_h = 34
+    bar_x0 = 40
+    bar_slot = 46
+
+    parts.append('<g id="monthly-cadence">')
+    parts.append(f'<text x="40" y="{bar_y_base - 14}" font-family="{MONO}" font-size="15" font-weight="700" fill="{t["muted"]}">MONTHLY</text>')
+    bar_start_x = 138
+    for mi, m in enumerate(monthly):
+        bx = bar_start_x + mi * bar_slot
+        bh = max(4, round((m["total"] / max_m) * bar_max_h)) if m["total"] > 0 else 4
+        by = bar_y_base - bh
+        col = t["emerald"] if m["total"] >= 20 else (palette[2] if m["total"] > 0 else t["bar_bg"])
+        parts.append(f'<rect x="{bx}" y="{by}" width="26" height="{bh}" rx="3" fill="{col}"/>')
+        mon_lbl = datetime.date.fromisoformat(m["month"] + "-01").strftime("%b")
+        parts.append(f'<text x="{bx + 13}" y="{bar_y_base + 18}" font-family="{MONO}" font-size="14" fill="{t["muted"]}" text-anchor="middle">{mon_lbl}</text>')
+    parts.append('</g>')
+
+    # Legend right-aligned next to monthly cadence
+    leg_y = grid_top + 7 * step + 18
     grid_right = grid_left + grid_w
-    lx_start = grid_right - len(HEATMAP_PALETTE) * 20 - 54
-    parts.append(f'<text x="{lx_start - 10}" y="{leg_y + 14}" font-family="{MONO}" font-size="18" fill="{MUTED}" text-anchor="end">Less</text>')
+    lx_start = grid_right - len(palette) * 20 - 54
+    parts.append(f'<text x="{lx_start - 10}" y="{leg_y + 14}" font-family="{MONO}" font-size="18" fill="{t["muted"]}" text-anchor="end">Less</text>')
     lx = lx_start
-    for color in HEATMAP_PALETTE:
+    for color in palette:
         parts.append(f'<rect x="{lx}" y="{leg_y}" width="16" height="16" rx="3" fill="{color}"/>')
         lx += 20
-    parts.append(f'<text x="{lx + 4}" y="{leg_y + 14}" font-family="{MONO}" font-size="18" fill="{MUTED}">More</text>')
+    parts.append(f'<text x="{lx + 4}" y="{leg_y + 14}" font-family="{MONO}" font-size="18" fill="{t["muted"]}">More</text>')
 
-    sep_y = leg_y + 28
-    parts.append(f'<line x1="36" y1="{sep_y}" x2="{w - 36}" y2="{sep_y}" stroke="{BORDER}" stroke-width="1"/>')
+    sep_y = bar_y_base + 34
+    parts.append(f'<line x1="36" y1="{sep_y}" x2="{w - 36}" y2="{sep_y}" stroke="{t["border"]}" stroke-width="1"/>')
 
     cs = data["current_streak"]["length"]
     ls = data["longest_streak"]["length"]
@@ -439,28 +495,33 @@ def build_heatmap(data: dict) -> tuple[str, dict]:
     cs_unit = "day" if cs == 1 else "days"
     ls_unit = "day" if ls == 1 else "days"
 
-    ly = sep_y + 42
+    ly = sep_y + 40
     parts.extend([
         '<g id="heatmap-stats">',
-        f'<text x="40" y="{ly}" font-family="{SANS}" font-size="20" fill="{INK}">'
-        f'<tspan font-family="{MONO}" font-weight="800" fill="{EMERALD}">{total:,}</tspan> contributions  ·  '
-        f'<tspan font-family="{MONO}" font-weight="700" fill="{INK}">{active}</tspan> active days</text>',
-        f'<text x="{w // 2 + 20}" y="{ly}" font-family="{SANS}" font-size="20" fill="{INK_SOFT}" text-anchor="middle">'
-        f'Streak <tspan font-family="{MONO}" font-weight="700" fill="{COBALT}">{cs}</tspan> {cs_unit}  ·  '
-        f'Longest <tspan font-family="{MONO}" font-weight="700" fill="{COBALT}">{ls}</tspan> {ls_unit}</text>',
-        f'<text x="{w - 40}" y="{ly}" font-family="{SANS}" font-size="20" fill="{INK_SOFT}" text-anchor="end">'
-        f'Best day <tspan font-family="{MONO}" font-weight="800" fill="{VERMILION}">{best["count"]}</tspan> on {best["date"]}</text>',
+        f'<text x="40" y="{ly}" font-family="{SANS}" font-size="20" fill="{t["ink"]}">'
+        f'<tspan font-family="{MONO}" font-weight="800" fill="{t["emerald"]}">{total:,}</tspan> contributions  ·  '
+        f'<tspan font-family="{MONO}" font-weight="700" fill="{t["ink"]}">{active}</tspan> active days</text>',
+        f'<text x="{w // 2 + 20}" y="{ly}" font-family="{SANS}" font-size="20" fill="{t["ink_soft"]}" text-anchor="middle">'
+        f'Streak <tspan font-family="{MONO}" font-weight="700" fill="{t["cobalt"]}">{cs}</tspan> {cs_unit}  ·  '
+        f'Longest <tspan font-family="{MONO}" font-weight="700" fill="{t["cobalt"]}">{ls}</tspan> {ls_unit}</text>',
+        f'<text x="{w - 40}" y="{ly}" font-family="{SANS}" font-size="20" fill="{t["ink_soft"]}" text-anchor="end">'
+        f'Best day <tspan font-family="{MONO}" font-weight="800" fill="{t["vermilion"]}">{best["count"]}</tspan> on {best["date"]}</text>',
         '</g>',
     ])
 
     layers.append({
+        "id": "monthly-cadence",
+        "enter": {"start": 1.45, "end": 1.95, "from": [0, 8]},
+        "exit": {"start": 4.65, "end": 5.05, "to": [0, 0]},
+    })
+    layers.append({
         "id": "heatmap-stats",
-        "enter": {"start": 1.60, "end": 2.10, "from": [0, 8]},
+        "enter": {"start": 1.65, "end": 2.15, "from": [0, 8]},
         "exit": {"start": 4.65, "end": 5.05, "to": [0, 0]},
     })
 
     parts.append("</svg>")
-    motion_spec = {
+    spec = {
         "width": 1200,
         "fps": 24,
         "duration": 5.1,
@@ -471,7 +532,7 @@ def build_heatmap(data: dict) -> tuple[str, dict]:
         "reveals": [],
         "layers": layers,
     }
-    return "\n".join(parts) + "\n", motion_spec
+    return "\n".join(parts) + "\n", spec
 
 
 def main() -> None:
@@ -480,18 +541,22 @@ def main() -> None:
 
     data = json.loads(DATA_PATH.read_text(encoding="utf-8"))
 
-    targets = [
-        ("hero", *build_hero()),
-        ("workflow", *build_workflow()),
-        ("activity-heatmap", *build_heatmap(data)),
-    ]
+    for theme_name, theme in THEMES.items():
+        hero_svg, hero_spec = build_hero(theme_name, theme)
+        (ASSETS_DIR / f"hero-{theme_name}.svg").write_text(hero_svg, encoding="utf-8")
+        (SOURCE_DIR / f"hero-{theme_name}-motion.json").write_text(json.dumps(hero_spec, indent=2) + "\n", encoding="utf-8")
 
-    for name, svg_text, spec in targets:
-        svg_path = ASSETS_DIR / f"{name}.svg"
-        spec_path = SOURCE_DIR / f"{name}-motion.json"
-        svg_path.write_text(svg_text, encoding="utf-8")
-        spec_path.write_text(json.dumps(spec, indent=2) + "\n", encoding="utf-8")
-        print(f"Wrote {svg_path} ({svg_path.stat().st_size} bytes) and {spec_path}")
+        hm_svg, hm_spec = build_heatmap(data, theme)
+        (ASSETS_DIR / f"activity-heatmap-{theme_name}.svg").write_text(hm_svg, encoding="utf-8")
+        (SOURCE_DIR / f"activity-heatmap-{theme_name}-motion.json").write_text(json.dumps(hm_spec, indent=2) + "\n", encoding="utf-8")
+
+        for slug, svg_text in build_nav_pills(theme).items():
+            (ASSETS_DIR / f"nav-{slug}-{theme_name}.svg").write_text(svg_text, encoding="utf-8")
+
+        for slug, svg_text in build_project_cards(theme).items():
+            (ASSETS_DIR / f"card-{slug}-{theme_name}.svg").write_text(svg_text, encoding="utf-8")
+
+    print("Generated light & dark SVG assets and motion specs in", ASSETS_DIR)
 
 
 if __name__ == "__main__":

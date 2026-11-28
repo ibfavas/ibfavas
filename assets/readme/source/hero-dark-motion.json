@@ -6,27 +6,16 @@
   "dither": "none",
   "clip_to_base_alpha": true,
   "max_size_mb": 2.0,
-  "reveals": [
-    {
-      "id": "signal-spine",
-      "axis": "x",
-      "start": 1.25,
-      "end": 2.05,
-      "exit": {
-        "start": 4.45,
-        "end": 4.9
-      }
-    }
-  ],
+  "reveals": [],
   "layers": [
     {
-      "id": "card-peelr",
+      "id": "hero-disciplines",
       "enter": {
         "start": 0.15,
-        "end": 0.6,
+        "end": 0.65,
         "from": [
           0,
-          12
+          10
         ]
       },
       "exit": {
@@ -39,13 +28,13 @@
       }
     },
     {
-      "id": "card-siteguard",
+      "id": "track-01",
       "enter": {
-        "start": 0.43,
-        "end": 0.88,
+        "start": 0.25,
+        "end": 0.7,
         "from": [
-          0,
-          12
+          18,
+          0
         ]
       },
       "exit": {
@@ -58,13 +47,13 @@
       }
     },
     {
-      "id": "card-cti",
+      "id": "track-02",
       "enter": {
-        "start": 0.71,
-        "end": 1.16,
+        "start": 0.53,
+        "end": 0.98,
         "from": [
-          0,
-          12
+          18,
+          0
         ]
       },
       "exit": {
@@ -77,13 +66,32 @@
       }
     },
     {
-      "id": "card-wazuh",
+      "id": "track-03",
       "enter": {
-        "start": 0.99,
-        "end": 1.44,
+        "start": 0.81,
+        "end": 1.26,
         "from": [
+          18,
+          0
+        ]
+      },
+      "exit": {
+        "start": 4.45,
+        "end": 4.9,
+        "to": [
           0,
-          12
+          0
+        ]
+      }
+    },
+    {
+      "id": "track-04",
+      "enter": {
+        "start": 1.09,
+        "end": 1.54,
+        "from": [
+          18,
+          0
         ]
       },
       "exit": {

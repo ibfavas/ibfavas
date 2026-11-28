@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="440" viewBox="0 0 1200 440" role="img" aria-labelledby="hero-title hero-desc">
+<title id="hero-title">Mohammad Favas S — Cybersecurity Researcher</title>
+<desc id="hero-desc">Profile header for Mohammad Favas S (ibfavas): Cybersecurity Researcher, Bug Bounty Hunter, and Certified SOC Analyst based in Kerala, India.</desc>
+<defs>
+<clipPath id="hero-clip"><rect width="1200" height="440" rx="20"/></clipPath>
+</defs>
+<g clip-path="url(#hero-clip)">
+<rect width="1200" height="440" rx="20" fill="#11161f"/>
+<rect x="0" y="0" width="1200" height="54" fill="#161d29"/>
+<line x1="0" y1="54" x2="1200" y2="54" stroke="#283244" stroke-width="1.5"/>
+<line x1="650" y1="54" x2="650" y2="440" stroke="#283244" stroke-width="1"/>
+</g>
+<rect x="1" y="1" width="1198" height="438" rx="19" fill="none" stroke="#283244" stroke-width="1.5"/>
+<text x="44" y="33" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="700" letter-spacing="1.1" fill="#8b949e">IBFAVAS · SECURITY RESEARCH &amp; DEFENSE</text>
+<circle cx="716" cy="27" r="5" fill="#34d399"/>
+<text x="1158" y="33" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="600" fill="#34d399" text-anchor="end">KERALA, INDIA (IST) · OPEN TO VAPT &amp; ROLES</text>
+<g id="hero-identity">
+<rect x="44" y="84" width="10" height="10" rx="2" fill="#f87171"/>
+<text x="64" y="95" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="700" letter-spacing="1" fill="#f87171">SECURITY PROFILE // IBFAVAS</text>
+<text x="44" y="162" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="58" font-weight="800" letter-spacing="-1.5" fill="#f0f6fc">Mohammad</text>
+<text x="44" y="224" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="58" font-weight="800" letter-spacing="-1.5" fill="#f0f6fc">Favas S<tspan fill="#f87171">.</tspan></text>
+<text x="44" y="268" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="600" fill="#c9d1d9">Cybersecurity Researcher · Bug Bounty Hunter</text>
+<text x="44" y="298" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" fill="#8b949e">Certified SOC Analyst</text>
+</g>
+<g id="hero-disciplines">
+<line x1="44" y1="326" x2="620" y2="326" stroke="#283244" stroke-width="1"/>
+<text x="44" y="356" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="700" fill="#f87171">01 / OFFENSE</text>
+<text x="44" y="384" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#f0f6fc">Web &amp; Auth</text>
+<line x1="226" y1="338" x2="226" y2="400" stroke="#283244" stroke-width="1"/>
+<text x="246" y="356" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="700" fill="#34d399">02 / DEFENSE</text>
+<text x="246" y="384" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#f0f6fc">SIEM &amp; Audit</text>
+<line x1="428" y1="338" x2="428" y2="400" stroke="#283244" stroke-width="1"/>
+<text x="448" y="356" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="700" fill="#60a5fa">03 / CODE</text>
+<text x="448" y="384" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#f0f6fc">Go · Py · Bash</text>
+</g>
+<g id="ledger-frame">
+<rect x="682" y="74" width="476" height="330" rx="14" fill="#0b0f17" stroke="#263143" stroke-width="1"/>
+<text x="704" y="106" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="700" letter-spacing="1" fill="#8b949e">ACTIVE FOCUS</text>
+<text x="1136" y="106" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" fill="#34d399" text-anchor="end">OFFENSE + DEFENSE</text>
+<line x1="704" y1="118" x2="1136" y2="118" stroke="#263143" stroke-width="1"/>
+</g>
+<g id="track-01">
+<rect x="700" y="130" width="440" height="60" rx="9" fill="#131a26" stroke="#263143" stroke-width="1"/>
+<rect x="700" y="142" width="4" height="36" rx="2" fill="#f87171"/>
+<text x="716" y="156" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="700" fill="#8b949e">01</text>
+<text x="748" y="156" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#f0f6fc">Web Exploitation</text>
+<text x="748" y="178" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" fill="#8b949e">Burp Suite, Caido, ffuf, Nuclei</text>
+<rect x="1044" y="146" width="82" height="28" rx="6" fill="#331a1d"/>
+<text x="1085" y="165" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#fca5a5" text-anchor="middle">OFFENSE</text>
+</g>
+<g id="track-02">
+<rect x="700" y="198" width="440" height="60" rx="9" fill="#131a26" stroke="#263143" stroke-width="1"/>
+<rect x="700" y="210" width="4" height="36" rx="2" fill="#f87171"/>
+<text x="716" y="224" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="700" fill="#8b949e">02</text>
+<text x="748" y="224" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#f0f6fc">Auth &amp; Logic Flaws</text>
+<text x="748" y="246" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" fill="#8b949e">Session &amp; workflow bypasses</text>
+<rect x="1044" y="214" width="82" height="28" rx="6" fill="#331a1d"/>
+<text x="1085" y="233" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#fca5a5" text-anchor="middle">OFFENSE</text>
+</g>
+<g id="track-03">
+<rect x="700" y="266" width="440" height="60" rx="9" fill="#131a26" stroke="#263143" stroke-width="1"/>
+<rect x="700" y="278" width="4" height="36" rx="2" fill="#34d399"/>
+<text x="716" y="292" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="700" fill="#8b949e">03</text>
+<text x="748" y="292" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#f0f6fc">Threat Detection</text>
+<text x="748" y="314" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" fill="#8b949e">Wazuh SIEM, Splunk, auditd</text>
+<rect x="1044" y="282" width="82" height="28" rx="6" fill="#102b22"/>
+<text x="1085" y="301" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#6ee7b7" text-anchor="middle">DEFENSE</text>
+</g>
+<g id="track-04">
+<rect x="700" y="334" width="440" height="60" rx="9" fill="#131a26" stroke="#263143" stroke-width="1"/>
+<rect x="700" y="346" width="4" height="36" rx="2" fill="#60a5fa"/>
+<text x="716" y="360" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="700" fill="#8b949e">04</text>
+<text x="748" y="360" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#f0f6fc">Custom Tooling</text>
+<text x="748" y="382" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" fill="#8b949e">Go, Python, Bash utilities</text>
+<rect x="1044" y="350" width="82" height="28" rx="6" fill="#152542"/>
+<text x="1085" y="369" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#93c5fd" text-anchor="middle">CODE</text>
+</g>
+</svg>

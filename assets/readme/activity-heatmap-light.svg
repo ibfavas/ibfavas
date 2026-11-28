@@ -1,15 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="hm-title hm-desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="410" viewBox="0 0 1200 410" role="img" aria-labelledby="hm-title hm-desc">
 <title id="hm-title">Mohammad Favas S — 12-Month GitHub Activity</title>
-<desc id="hm-desc">Contribution graph from 2025-11-23 to 2026-11-28: 216 contributions across 44 active days.</desc>
+<desc id="hm-desc">Contribution graph and monthly cadence from 2025-11-23 to 2026-11-28: 216 contributions across 44 active days.</desc>
 <defs>
-<clipPath id="hm-clip"><rect width="1200" height="360" rx="18"/></clipPath>
+<clipPath id="hm-clip"><rect width="1200" height="410" rx="18"/></clipPath>
 </defs>
 <g clip-path="url(#hm-clip)">
-<rect width="1200" height="360" rx="18" fill="#f7f5f0"/>
-<rect x="0" y="0" width="1200" height="46" fill="#efece4"/>
+<rect width="1200" height="410" rx="18" fill="#f7f5f0"/>
+<rect x="0" y="0" width="1200" height="46" fill="#eeebe3"/>
 <line x1="0" y1="46" x2="1200" y2="46" stroke="#d6d1c4" stroke-width="1.5"/>
 </g>
-<rect x="1" y="1" width="1198" height="358" rx="17" fill="none" stroke="#d6d1c4" stroke-width="1.5"/>
+<rect x="1" y="1" width="1198" height="408" rx="17" fill="none" stroke="#d6d1c4" stroke-width="1.5"/>
 <circle cx="32" cy="23.0" r="5" fill="#0d6e4f"/>
 <text x="48" y="29" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="700" letter-spacing="1" fill="#5b616e">CONTRIBUTION TELEMETRY · 12 MONTHS</text>
 <text x="1164" y="29" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" fill="#5b616e" text-anchor="end">2025-11-23 to 2026-11-28</text>
@@ -421,18 +421,45 @@
 <rect x="1140" y="192" width="16" height="16" rx="3" fill="#a7dfc2"><title>2026-11-27: 2 contributions</title></rect>
 <rect x="1140" y="212" width="16" height="16" rx="3" fill="#e6e1d5"><title>2026-11-28: 0 contributions</title></rect>
 </g>
-<text x="972" y="256" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="18" fill="#5b616e" text-anchor="end">Less</text>
-<rect x="982" y="242" width="16" height="16" rx="3" fill="#e6e1d5"/>
-<rect x="1002" y="242" width="16" height="16" rx="3" fill="#a7dfc2"/>
-<rect x="1022" y="242" width="16" height="16" rx="3" fill="#52be89"/>
-<rect x="1042" y="242" width="16" height="16" rx="3" fill="#1d965f"/>
-<rect x="1062" y="242" width="16" height="16" rx="3" fill="#0d6e4f"/>
-<rect x="1082" y="242" width="16" height="16" rx="3" fill="#064430"/>
-<text x="1106" y="256" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="18" fill="#5b616e">More</text>
-<line x1="36" y1="270" x2="1164" y2="270" stroke="#d6d1c4" stroke-width="1"/>
+<g id="monthly-cadence">
+<text x="40" y="272" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="15" font-weight="700" fill="#5b616e">MONTHLY</text>
+<rect x="138" y="282" width="26" height="4" rx="3" fill="#52be89"/>
+<text x="151" y="304" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" fill="#5b616e" text-anchor="middle">Dec</text>
+<rect x="184" y="282" width="26" height="4" rx="3" fill="#e4dfd3"/>
+<text x="197" y="304" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" fill="#5b616e" text-anchor="middle">Jan</text>
+<rect x="230" y="282" width="26" height="4" rx="3" fill="#52be89"/>
+<text x="243" y="304" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" fill="#5b616e" text-anchor="middle">Feb</text>
+<rect x="276" y="282" width="26" height="4" rx="3" fill="#e4dfd3"/>
+<text x="289" y="304" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" fill="#5b616e" text-anchor="middle">Mar</text>
+<rect x="322" y="252" width="26" height="34" rx="3" fill="#0d6e4f"/>
+<text x="335" y="304" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" fill="#5b616e" text-anchor="middle">Apr</text>
+<rect x="368" y="270" width="26" height="16" rx="3" fill="#0d6e4f"/>
+<text x="381" y="304" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" fill="#5b616e" text-anchor="middle">May</text>
+<rect x="414" y="282" width="26" height="4" rx="3" fill="#52be89"/>
+<text x="427" y="304" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" fill="#5b616e" text-anchor="middle">Jun</text>
+<rect x="460" y="273" width="26" height="13" rx="3" fill="#0d6e4f"/>
+<text x="473" y="304" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" fill="#5b616e" text-anchor="middle">Jul</text>
+<rect x="506" y="282" width="26" height="4" rx="3" fill="#52be89"/>
+<text x="519" y="304" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" fill="#5b616e" text-anchor="middle">Aug</text>
+<rect x="552" y="282" width="26" height="4" rx="3" fill="#52be89"/>
+<text x="565" y="304" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" fill="#5b616e" text-anchor="middle">Sep</text>
+<rect x="598" y="282" width="26" height="4" rx="3" fill="#52be89"/>
+<text x="611" y="304" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" fill="#5b616e" text-anchor="middle">Oct</text>
+<rect x="644" y="253" width="26" height="33" rx="3" fill="#0d6e4f"/>
+<text x="657" y="304" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" fill="#5b616e" text-anchor="middle">Nov</text>
+</g>
+<text x="972" y="264" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="18" fill="#5b616e" text-anchor="end">Less</text>
+<rect x="982" y="250" width="16" height="16" rx="3" fill="#e6e1d5"/>
+<rect x="1002" y="250" width="16" height="16" rx="3" fill="#a7dfc2"/>
+<rect x="1022" y="250" width="16" height="16" rx="3" fill="#52be89"/>
+<rect x="1042" y="250" width="16" height="16" rx="3" fill="#1d965f"/>
+<rect x="1062" y="250" width="16" height="16" rx="3" fill="#0d6e4f"/>
+<rect x="1082" y="250" width="16" height="16" rx="3" fill="#064430"/>
+<text x="1106" y="264" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="18" fill="#5b616e">More</text>
+<line x1="36" y1="320" x2="1164" y2="320" stroke="#d6d1c4" stroke-width="1"/>
 <g id="heatmap-stats">
-<text x="40" y="312" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" fill="#111317"><tspan font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-weight="800" fill="#0d6e4f">216</tspan> contributions  ·  <tspan font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-weight="700" fill="#111317">44</tspan> active days</text>
-<text x="620" y="312" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" fill="#374151" text-anchor="middle">Streak <tspan font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-weight="700" fill="#1e40af">2</tspan> days  ·  Longest <tspan font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-weight="700" fill="#1e40af">5</tspan> days</text>
-<text x="1160" y="312" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" fill="#374151" text-anchor="end">Best day <tspan font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-weight="800" fill="#d9381e">34</tspan> on 2026-04-26</text>
+<text x="40" y="360" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" fill="#111317"><tspan font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-weight="800" fill="#0d6e4f">216</tspan> contributions  ·  <tspan font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-weight="700" fill="#111317">44</tspan> active days</text>
+<text x="620" y="360" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" fill="#374151" text-anchor="middle">Streak <tspan font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-weight="700" fill="#1e40af">2</tspan> days  ·  Longest <tspan font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-weight="700" fill="#1e40af">5</tspan> days</text>
+<text x="1160" y="360" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" fill="#374151" text-anchor="end">Best day <tspan font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-weight="800" fill="#d9381e">34</tspan> on 2026-04-26</text>
 </g>
 </svg>

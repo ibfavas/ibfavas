@@ -8,7 +8,6 @@
   <a href="https://x.com/ibfavas"><img src="https://img.shields.io/badge/X-%40ibfavas-111317?style=flat-square&logo=x&logoColor=white" alt="X"></a>
   <a href="https://instagram.com/ibfavas"><img src="https://img.shields.io/badge/Instagram-%40ibfavas-d9381e?style=flat-square&logo=instagram&logoColor=white" alt="Instagram"></a>
   <a href="mailto:favassalam88@gmail.com"><img src="https://img.shields.io/badge/Email-favassalam88%40gmail.com-d9381e?style=flat-square&logo=gmail&logoColor=white" alt="Email"></a>
-  <a href="https://t.me/BreachBrief"><img src="https://img.shields.io/badge/Telegram-Breach%20Brief-0d6e4f?style=flat-square&logo=telegram&logoColor=white" alt="Telegram Breach Brief"></a>
 </p>
 
 I am Mohammad Favas S, a cybersecurity researcher, bug bounty hunter, and Certified SOC Analyst based in Kerala, India (IST). My work spans offensive testing and defensive monitoring, splitting time between finding exploitable bugs in web applications and building the detection pipelines that catch threats in production. I am currently open to VAPT engagements and security roles.
@@ -22,7 +21,7 @@ I am Mohammad Favas S, a cybersecurity researcher, bug bounty hunter, and Certif
 - Writing clear, structured findings with working reproduction steps so engineering and security teams can verify and patch issues quickly.
 
 <p align="center">
-  <img src="./assets/readme/workflow.gif" width="100%" alt="How Peelr v3, SiteGuard, threat-intel-pipeline, arch-linux-wazuh-detection-lab, and Breach Brief connect">
+  <img src="./assets/readme/workflow.gif" width="100%" alt="How Peelr v3, SiteGuard, threat-intel-pipeline, and arch-linux-wazuh-detection-lab connect">
 </p>
 
 ## Selected projects
@@ -31,10 +30,6 @@ I am Mohammad Favas S, a cybersecurity researcher, bug bounty hunter, and Certif
 - [threat-intel-pipeline](https://github.com/ibfavas/threat-intel-pipeline) automates cyber threat intelligence by pulling indicators of compromise from open feeds, scoring and enriching them, and sending them straight into Wazuh.
 - [arch-linux-wazuh-detection-lab](https://github.com/ibfavas/arch-linux-wazuh-detection-lab) pairs CIS hardening with SIEM instrumentation on Arch Linux using Wazuh and auditd.
 - [SiteGuard](https://github.com/ibfavas/siteguard) monitors websites through a Flask dashboard, running 28 security checks alongside uptime alerts.
-
-## Breach Brief
-
-Outside client work and code, I run [Breach Brief](https://t.me/BreachBrief) on Telegram. Every day it covers cybersecurity news, critical CVEs, and a plain-English evening briefing, filtered from The Hacker News, BleepingComputer, Krebs on Security, and CISA. The channel sticks to real breaches and zero-day vulnerabilities and skips vendor press releases.
 
 ## Availability
 

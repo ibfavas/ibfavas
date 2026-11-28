@@ -213,7 +213,7 @@ def build_workflow() -> tuple[str, dict]:
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-labelledby="wf-title wf-desc">',
         '<title id="wf-title">Project Architecture and Security Loop</title>',
-        '<desc id="wf-desc">How Peelr v3, SiteGuard, threat-intel-pipeline, arch-linux-wazuh-detection-lab, and Breach Brief connect offensive research and defensive monitoring.</desc>',
+        '<desc id="wf-desc">How Peelr v3, SiteGuard, threat-intel-pipeline, and arch-linux-wazuh-detection-lab connect offensive research and defensive monitoring.</desc>',
         '<defs>',
         f'<clipPath id="wf-clip"><rect width="{w}" height="{h}" rx="18"/></clipPath>',
     ]
@@ -227,7 +227,7 @@ def build_workflow() -> tuple[str, dict]:
         '</g>',
         f'<rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="17" fill="none" stroke="{BORDER}" stroke-width="1.5"/>',
         f'<text x="40" y="38" font-family="{MONO}" font-size="16" font-weight="700" letter-spacing="1" fill="{MUTED}">HOW THE WORK CONNECTS</text>',
-        f'<text x="1160" y="38" font-family="{SANS}" font-size="18" font-weight="600" fill="{INK_SOFT}" text-anchor="end">Offense, custom tooling, SIEM detection, and daily briefings</text>',
+        f'<text x="1160" y="38" font-family="{SANS}" font-size="18" font-weight="600" fill="{INK_SOFT}" text-anchor="end">Offense, custom tooling, SIEM detection, and reporting</text>',
         f'<line x1="40" y1="52" x2="1160" y2="52" stroke="{BORDER}" stroke-width="1"/>',
     ])
 
@@ -257,7 +257,7 @@ def build_workflow() -> tuple[str, dict]:
             "exit": {"start": 4.45, "end": 4.90, "to": [0, 0]},
         })
 
-    # Bottom signal spine with crisp vector arrows connecting everything to Breach Brief
+    # Bottom signal spine with crisp vector arrows connecting the full security loop
     def spine_arrow(x1: int, x2: int, y: int) -> str:
         return (
             f'<line x1="{x1}" y1="{y}" x2="{x2 - 6}" y2="{y}" stroke="{MUTED}" stroke-width="1.8" stroke-linecap="round"/>'
@@ -277,7 +277,7 @@ def build_workflow() -> tuple[str, dict]:
         f'<text x="514" y="276" font-family="{MONO}" font-size="16" font-weight="700" fill="{INK}">INSTRUMENT SIEM</text>',
         spine_arrow(700, 742, 270),
         f'<rect x="762" y="256" width="386" height="28" rx="6" fill="{CARBON}"/>',
-        f'<text x="955" y="275" font-family="{MONO}" font-size="16" font-weight="700" fill="{INK_LIGHT}" text-anchor="middle">BREACH BRIEF · DAILY CVE BRIEFING</text>',
+        f'<text x="955" y="275" font-family="{MONO}" font-size="16" font-weight="700" fill="{INK_LIGHT}" text-anchor="middle">REPORT &amp; REMEDIATE CLEARLY</text>',
         '</g>',
     ])
     reveals.append({

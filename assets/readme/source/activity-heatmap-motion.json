@@ -1,0 +1,240 @@
+{
+  "width": 1200,
+  "fps": 24,
+  "duration": 5.1,
+  "colors": 192,
+  "dither": "none",
+  "clip_to_base_alpha": true,
+  "max_size_mb": 2.0,
+  "reveals": [],
+  "layers": [
+    {
+      "id": "week-band-0",
+      "enter": {
+        "start": 0.15,
+        "end": 0.5,
+        "from": [
+          0,
+          -8
+        ]
+      },
+      "exit": {
+        "start": 4.65,
+        "end": 5.05,
+        "to": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "week-band-1",
+      "enter": {
+        "start": 0.28,
+        "end": 0.63,
+        "from": [
+          0,
+          -8
+        ]
+      },
+      "exit": {
+        "start": 4.65,
+        "end": 5.05,
+        "to": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "week-band-2",
+      "enter": {
+        "start": 0.41,
+        "end": 0.76,
+        "from": [
+          0,
+          -8
+        ]
+      },
+      "exit": {
+        "start": 4.65,
+        "end": 5.05,
+        "to": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "week-band-3",
+      "enter": {
+        "start": 0.54,
+        "end": 0.89,
+        "from": [
+          0,
+          -8
+        ]
+      },
+      "exit": {
+        "start": 4.65,
+        "end": 5.05,
+        "to": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "week-band-4",
+      "enter": {
+        "start": 0.67,
+        "end": 1.02,
+        "from": [
+          0,
+          -8
+        ]
+      },
+      "exit": {
+        "start": 4.65,
+        "end": 5.05,
+        "to": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "week-band-5",
+      "enter": {
+        "start": 0.8,
+        "end": 1.15,
+        "from": [
+          0,
+          -8
+        ]
+      },
+      "exit": {
+        "start": 4.65,
+        "end": 5.05,
+        "to": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "week-band-6",
+      "enter": {
+        "start": 0.93,
+        "end": 1.28,
+        "from": [
+          0,
+          -8
+        ]
+      },
+      "exit": {
+        "start": 4.65,
+        "end": 5.05,
+        "to": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "week-band-7",
+      "enter": {
+        "start": 1.06,
+        "end": 1.41,
+        "from": [
+          0,
+          -8
+        ]
+      },
+      "exit": {
+        "start": 4.65,
+        "end": 5.05,
+        "to": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "week-band-8",
+      "enter": {
+        "start": 1.19,
+        "end": 1.54,
+        "from": [
+          0,
+          -8
+        ]
+      },
+      "exit": {
+        "start": 4.65,
+        "end": 5.05,
+        "to": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "week-band-9",
+      "enter": {
+        "start": 1.32,
+        "end": 1.67,
+        "from": [
+          0,
+          -8
+        ]
+      },
+      "exit": {
+        "start": 4.65,
+        "end": 5.05,
+        "to": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "week-band-10",
+      "enter": {
+        "start": 1.45,
+        "end": 1.8,
+        "from": [
+          0,
+          -8
+        ]
+      },
+      "exit": {
+        "start": 4.65,
+        "end": 5.05,
+        "to": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "heatmap-stats",
+      "enter": {
+        "start": 1.6,
+        "end": 2.1,
+        "from": [
+          0,
+          8
+        ]
+      },
+      "exit": {
+        "start": 4.65,
+        "end": 5.05,
+        "to": [
+          0,
+          0
+        ]
+      }
+    }
+  ]
+}

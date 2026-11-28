@@ -1,64 +1,47 @@
-<img src="./favas-engagement.svg?v=1" width="860" alt="Live engagement terminal: recon run against ibfavas" />
+<p align="center">
+  <img src="./assets/readme/hero.gif" width="100%" alt="Mohammad Favas S: Cybersecurity Researcher, Bug Bounty Hunter, and Certified SOC Analyst based in Kerala, India">
+</p>
 
-<div align="center">
+<p align="center">
+  <a href="https://github.com/ibfavas"><img src="https://img.shields.io/badge/GitHub-ibfavas-111317?style=flat-square&logo=github&logoColor=white" alt="GitHub"></a>
+  <a href="https://linkedin.com/in/ibfavas"><img src="https://img.shields.io/badge/LinkedIn-ibfavas-1e40af?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
+  <a href="https://x.com/ibfavas"><img src="https://img.shields.io/badge/X-%40ibfavas-111317?style=flat-square&logo=x&logoColor=white" alt="X"></a>
+  <a href="https://instagram.com/ibfavas"><img src="https://img.shields.io/badge/Instagram-%40ibfavas-d9381e?style=flat-square&logo=instagram&logoColor=white" alt="Instagram"></a>
+  <a href="mailto:favassalam88@gmail.com"><img src="https://img.shields.io/badge/Email-favassalam88%40gmail.com-d9381e?style=flat-square&logo=gmail&logoColor=white" alt="Email"></a>
+  <a href="https://t.me/BreachBrief"><img src="https://img.shields.io/badge/Telegram-Breach%20Brief-0d6e4f?style=flat-square&logo=telegram&logoColor=white" alt="Telegram Breach Brief"></a>
+</p>
 
-# MOHAMMAD FAVAS S
+I am Mohammad Favas S, a cybersecurity researcher, bug bounty hunter, and Certified SOC Analyst based in Kerala, India (IST). My work spans offensive testing and defensive monitoring, splitting time between finding exploitable bugs in web applications and building the detection pipelines that catch threats in production. I am currently open to VAPT engagements and security roles.
 
-Cybersecurity Researcher · Bug Bounty Hunter · Certified SOC Analyst
+## Core areas
 
-[![GitHub](https://img.shields.io/badge/GitHub-ibfavas-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/ibfavas)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-ibfavas-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/ibfavas)
-[![X](https://img.shields.io/badge/X-@ibfavas-black?style=for-the-badge&logo=x&logoColor=white)](https://x.com/ibfavas)
-[![Instagram](https://img.shields.io/badge/Instagram-@ibfavas-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://instagram.com/ibfavas)
-[![Email](https://img.shields.io/badge/Email-favassalam88%40gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:favassalam88@gmail.com)
-[![Telegram](https://img.shields.io/badge/Telegram-Breach_Brief-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/BreachBrief)
+- Web exploitation using Burp Suite, Caido, ffuf, and Nuclei to track down exposed endpoints, input validation bugs, and client-side issues.
+- Authentication bypass and business-logic testing, digging into session handling, access checks, and multi-step flows that automated scanners skip.
+- Threat detection and host instrumentation with Wazuh SIEM, Splunk, and auditd to turn raw logs into reliable alerts.
+- Custom tooling in Go, Python, and Bash whenever off-the-shelf scanners miss edge cases or produce too much noise.
+- Writing clear, structured findings with working reproduction steps so engineering and security teams can verify and patch issues quickly.
 
-</div>
+<p align="center">
+  <img src="./assets/readme/workflow.gif" width="100%" alt="How Peelr v3, SiteGuard, threat-intel-pipeline, arch-linux-wazuh-detection-lab, and Breach Brief connect">
+</p>
 
-## 🔐 Penetration Test Report
+## Selected projects
 
-| | |
-|---|---|
-| **Target** | `ibfavas` |
-| **Engagement** | Public profile assessment |
-| **Tester** | You (yes, you — reading this) |
-| **Classification** | 🟢 UNCLASSIFIED — hireable |
+- [Peelr v3](https://github.com/ibfavas/peelr) is a JavaScript recon and triage scanner built in Go. It scans JS bundles for exposed secrets, XSS sinks, and hidden endpoints, wrapped in a dark security console UI.
+- [threat-intel-pipeline](https://github.com/ibfavas/threat-intel-pipeline) automates cyber threat intelligence by pulling indicators of compromise from open feeds, scoring and enriching them, and sending them straight into Wazuh.
+- [arch-linux-wazuh-detection-lab](https://github.com/ibfavas/arch-linux-wazuh-detection-lab) pairs CIS hardening with SIEM instrumentation on Arch Linux using Wazuh and auditd.
+- [SiteGuard](https://github.com/ibfavas/siteguard) monitors websites through a Flask dashboard, running 28 security checks alongside uptime alerts.
 
-### 📋 Findings
+## Breach Brief
 
-*Severity = impact on your security posture if he's on your team.*
+Outside client work and code, I run [Breach Brief](https://t.me/BreachBrief) on Telegram. Every day it covers cybersecurity news, critical CVEs, and a plain-English evening briefing, filtered from The Hacker News, BleepingComputer, Krebs on Security, and CISA. The channel sticks to real breaches and zero-day vulnerabilities and skips vendor press releases.
 
-| ID | Finding | Severity | Status |
-|----|---------|----------|--------|
-| F-01 | Web exploitation — Burp Suite, Caido, ffuf, Nuclei | 🔴 Critical | ✅ Confirmed |
-| F-02 | Authentication bypass & business-logic flaws | 🔴 Critical | ✅ Confirmed |
-| F-03 | Threat detection — Wazuh SIEM, Splunk, auditd | 🟠 High | ✅ Confirmed |
-| F-04 | Builds his own tooling — Go, Python, Bash | 🟠 High | ✅ Confirmed |
-| F-05 | Documents findings like a professional | 🟡 Medium | ✅ Confirmed |
+## Availability
 
-### 💥 Proof of Concept
+I am based in Kerala, India (IST) and open to VAPT engagements and security roles. You can reach me directly at [favassalam88@gmail.com](mailto:favassalam88@gmail.com) or message me on [LinkedIn](https://linkedin.com/in/ibfavas).
 
-- [**Peelr v3**](https://github.com/ibfavas/peelr) — Go JS recon & triage scanner: secrets, XSS sinks, endpoints · dark security-console UI
-- [**threat-intel-pipeline**](https://github.com/ibfavas/threat-intel-pipeline) — automated CTI pipeline: ingests, scores and enriches IOCs from open feeds straight into Wazuh
-- [**arch-linux-wazuh-detection-lab**](https://github.com/ibfavas/arch-linux-wazuh-detection-lab) — CIS hardening + SIEM instrumentation on Arch Linux with Wazuh & Auditd
-- [**SiteGuard**](https://github.com/ibfavas/siteguard) — website security monitor: 28 checks + uptime alerts · Flask dashboard
+## Observed activity over the last 12 months
 
-
-### 📡 Live Operation
-
-- [**Breach Brief**](https://t.me/BreachBrief) — Telegram channel I run: daily cyber security news, critical CVEs and a plain-English evening briefing, filtered from The Hacker News, BleepingComputer, Krebs on Security and CISA. Breaches and zero-days only, no vendor noise.
-
-### 🩹 Remediation
-
-No patch available. Recommended action: **hire this tester**.
-
-<details>
-<summary>🔓 Declassify availability</summary>
-
-📍 Kerala, India (IST) · 🟢 Open to VAPT engagements & security roles
-
-</details>
-
-### 📊 Observed activity — last 12 months
-
-<img src="./favas-heatmap.svg?v=2" width="860" alt="Mohammad Favas S GitHub contribution graph" />
+<p align="center">
+  <img src="./assets/readme/activity-heatmap.gif" width="100%" alt="Mohammad Favas S 12-month GitHub contribution graph showing 216 contributions across 44 active days">
+</p>

@@ -1,0 +1,99 @@
+{
+  "width": 1200,
+  "fps": 24,
+  "duration": 5.0,
+  "colors": 256,
+  "dither": "none",
+  "clip_to_base_alpha": true,
+  "max_size_mb": 2.0,
+  "reveals": [
+    {
+      "id": "signal-spine",
+      "axis": "x",
+      "start": 1.25,
+      "end": 2.05,
+      "exit": {
+        "start": 4.45,
+        "end": 4.9
+      }
+    }
+  ],
+  "layers": [
+    {
+      "id": "card-peelr",
+      "enter": {
+        "start": 0.15,
+        "end": 0.6,
+        "from": [
+          0,
+          12
+        ]
+      },
+      "exit": {
+        "start": 4.45,
+        "end": 4.9,
+        "to": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "card-siteguard",
+      "enter": {
+        "start": 0.43,
+        "end": 0.88,
+        "from": [
+          0,
+          12
+        ]
+      },
+      "exit": {
+        "start": 4.45,
+        "end": 4.9,
+        "to": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "card-cti",
+      "enter": {
+        "start": 0.71,
+        "end": 1.16,
+        "from": [
+          0,
+          12
+        ]
+      },
+      "exit": {
+        "start": 4.45,
+        "end": 4.9,
+        "to": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "card-wazuh",
+      "enter": {
+        "start": 0.99,
+        "end": 1.44,
+        "from": [
+          0,
+          12
+        ]
+      },
+      "exit": {
+        "start": 4.45,
+        "end": 4.9,
+        "to": [
+          0,
+          0
+        ]
+      }
+    }
+  ]
+}

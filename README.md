@@ -26,12 +26,17 @@ I am Mohammad Favas S, a cybersecurity researcher, bug bounty hunter, and Certif
 ## Selected projects
 
 <p align="center">
-  <a href="https://github.com/ibfavas/peelr"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/readme/card-peelr-dark.svg"><img src="./assets/readme/card-peelr-light.svg" width="49%" alt="Peelr v3: Go JavaScript recon and triage scanner for secrets, XSS sinks, and endpoints"></picture></a>
-  <a href="https://github.com/ibfavas/threat-intel-pipeline"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/readme/card-cti-dark.svg"><img src="./assets/readme/card-cti-light.svg" width="49%" alt="threat-intel-pipeline: automated CTI pipeline that ingests, scores, and enriches IOCs into Wazuh"></picture></a>
+  <a href="https://github.com/ibfavas/peelr"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/readme/card-peelr-dark.svg"><img src="./assets/readme/card-peelr-light.svg" width="49%" alt="peelr v1.0.0: zero-dependency Go JavaScript security scanner, CLI and local Web UI, stdin piping"></picture></a>
+  <a href="https://github.com/ibfavas/threat-intel-pipeline"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/readme/card-cti-dark.svg"><img src="./assets/readme/card-cti-light.svg" width="49%" alt="threat-intel-pipeline tip v1.0.0: vendor-agnostic Python CTI pipeline, URLhaus, Feodo Tracker and OTX to SQLite scoring and plain, CSV, JSON and STIX 2.1 exports"></picture></a>
   <br />
   <a href="https://github.com/ibfavas/arch-linux-wazuh-detection-lab"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/readme/card-wazuh-dark.svg"><img src="./assets/readme/card-wazuh-light.svg" width="49%" alt="arch-linux-wazuh-detection-lab: CIS hardening and SIEM instrumentation on Arch Linux with Wazuh and auditd"></picture></a>
-  <a href="https://github.com/ibfavas/siteguard"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/readme/card-siteguard-dark.svg"><img src="./assets/readme/card-siteguard-light.svg" width="49%" alt="SiteGuard: website security monitor with 28 checks, uptime alerts, and Flask dashboard"></picture></a>
+  <a href="https://github.com/ibfavas/bcnr"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/readme/card-bcnr-dark.svg"><img src="./assets/readme/card-bcnr-light.svg" width="49%" alt="bcnr: zero-dependency Go PCAP and PCAPNG triage CLI with JA3 and TLS fingerprinting, scan and sweep detection, and Wireshark filters"></picture></a>
 </p>
+
+- **[peelr](https://github.com/ibfavas/peelr)** v1.0.0: zero-dependency Go JavaScript security scanner. CLI and embedded local Web UI, stdin piping for recon pipelines. API keys, hardcoded secrets, XSS sinks, endpoints, source maps.
+- **[threat-intel-pipeline](https://github.com/ibfavas/threat-intel-pipeline)** (`tip` v1.0.0): vendor-agnostic Python CTI pipeline. URLhaus, Feodo Tracker and AlienVault OTX into SQLite with time-decay scoring and cached enrichment, out as plain, CSV, JSON and STIX 2.1 for firewalls, DNS filters, SIEMs and TIPs. Offline check pipes straight from bcnr: `bcnr -iocs capture.pcap | tip check -`
+- **[bcnr](https://github.com/ibfavas/bcnr)**: zero-dependency Go PCAP/PCAPNG triage CLI. One streaming pass, aligned terminal tables, JA3/TLS fingerprinting, sliding-window scan and sweep detection, beaconing and DNS tunnelling checks, Wireshark display filters on every finding.
+- **[celestial-bureau](https://github.com/ibfavas/celestial-bureau)**: my portfolio, live at [favas.is-a.dev](https://favas.is-a.dev). Scroll-driven Three.js archive with a no-WebGL Read Mode and writeups.
 
 ## Availability
 
